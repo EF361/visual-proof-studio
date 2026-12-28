@@ -1117,6 +1117,12 @@ Try clicking through it live: {url}
   });
 
   // 14. GENERATE ARCHITECTURE FLOWCHART (Live Backend Execution)
+  const HANDDRAWN_SAMPLE = { frameCount: 102, durationSec: 9, size: 625873, videoSize: 397508, resolution: '1080 × 1080', aspectRatio: '1:1' };
+  const flowchartStyle = document.getElementById('flowchart-style');
+  const flowchartSize = document.getElementById('flowchart-size');
+  flowchartStyle.addEventListener('change', () => {
+    flowchartSize.disabled = flowchartStyle.value !== 'handdrawn';
+  });
   flowchartBtn.addEventListener('click', async () => {
     const stages = getStageValues();
     if (stages.length < MIN_STAGES || stages.length > MAX_STAGES) {
@@ -1142,6 +1148,8 @@ Try clicking through it live: {url}
           title: flowchartTitleInput.value.trim(),
           footer: flowchartFooterInput ? flowchartFooterInput.value.trim() : '',
           colorMode: activeColorMode,
+          style: flowchartStyle.value,
+          size: flowchartSize.value,
           stages
         })
       });
@@ -1167,6 +1175,18 @@ Try clicking through it live: {url}
 
     clearInterval(progressTimer);
     progressBarFill.style.width = '100%';
+
+    if (flowchartStyle.value === 'handdrawn') {
+      showResultUI({
+        gifUrl: '/samples/flowchart_handdrawn.gif',
+        videoUrl: '/samples/flowchart_handdrawn.mp4',
+        gifFilename: 'flowchart_handdrawn.gif',
+        videoFilename: 'flowchart_handdrawn.mp4',
+        ...HANDDRAWN_SAMPLE,
+        demo: true
+      });
+      return;
+    }
 
     const isOneColor = activeColorMode === 'onecolor';
     const flowGif = isOneColor ? '/samples/flowchart_onecolor.gif' : '/samples/flowchart_multicolor.gif';
@@ -1219,7 +1239,8 @@ Try clicking through it live: {url}
     // Add cache-busting timestamp query to ensure fresh image loads
     const cacheBust = `?t=${Date.now()}`;
     const safeGifUrl = data.gifUrl || '/samples/intelligent_curie_1x1.gif';
-    const safeVideoUrl = data.videoUrl || (safeGifUrl.replace(/\.gif$/, '.webm'));
+    // null means no video was made (hand-drawn style without ffmpeg)
+    const safeVideoUrl = data.videoUrl === null ? null : data.videoUrl || safeGifUrl.replace(/\.gif$/, '.webm');
 
     gifResultImg.src = safeGifUrl + cacheBust;
     downloadGifBtn.href = safeGifUrl;

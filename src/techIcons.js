@@ -1,3 +1,5 @@
+const simpleIcons = require('simple-icons');
+
 /**
  * Curated authentic vector SVG icons and brand colors for modern tech stacks.
  */
@@ -84,11 +86,48 @@ const TECH_ICONS = {
   }
 };
 
+// Brand logos (simple-icons, CC0). Matched on whole words, before the generic rules.
+const BRANDS = [
+  [/\bn8n\b/, 'siN8n'], [/\btelegram\b/, 'siTelegram'], [/\bwhatsapp\b/, 'siWhatsapp'],
+  [/\bsupabase\b/, 'siSupabase'], [/\bfirebase\b|\bfirestore\b/, 'siFirebase'], [/\blangchain\b/, 'siLangchain'],
+  [/\bclaude\b/, 'siClaude'], [/\bgemini\b/, 'siGooglegemini'], [/\bffmpeg\b/, 'siFfmpeg'],
+  [/\bpuppeteer\b/, 'siPuppeteer'], [/\bgithub\b/, 'siGithub'], [/\byoutube\b/, 'siYoutube'],
+  [/\btiktok\b/, 'siTiktok'], [/\binstagram\b/, 'siInstagram'], [/\brss\b|\bfeeds?\b/, 'siRss'],
+  [/\bflutter\b/, 'siFlutter']
+];
+
+// Simple outlines for steps that have no brand logo
+const GENERIC = [
+  [/\bopenai\b|\bgpt|\bllm\b|\bai\b/, '<path d="M12 3l2 6.5 6.5 2-6.5 2L12 20l-2-6.5-6.5-2 6.5-2z"/><path d="M19 3v4M17 5h4"/>'],
+  [/\bvideo\b|\brender\b/, '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'],
+  [/\bapprov|\breview\b|\bverify\b/, '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'],
+  [/\bpost\b|\bpublish|\bshare\b/, '<path d="M21 3L3 10l7 3 3 7z"/><path d="M10 13l11-10"/>'],
+  [/\buser\b|\bpatient\b|\bstudent\b|\bcustomer\b/, '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>']
+];
+
+function readable(hex) {
+  const [r, g, b] = [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return (r * 299 + g * 587 + b * 114) / 1000 < 60 ? '#e2e8f0' : `#${hex}`;
+}
+
+function brandIcon(lower) {
+  const brand = BRANDS.find(([re]) => re.test(lower));
+  if (brand) {
+    const icon = simpleIcons[brand[1]];
+    return { name: icon.title, color: readable(icon.hex), svg: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${icon.path}"/></svg>` };
+  }
+  const generic = GENERIC.find(([re]) => re.test(lower));
+  return generic && { name: 'Step', color: '#38bdf8', svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${generic[1]}</svg>` };
+}
+
 /**
  * Automatically resolves a tech stack icon and brand color based on text matching.
  */
 function resolveTechIcon(text = '') {
   const lower = text.toLowerCase();
+
+  const brand = brandIcon(lower);
+  if (brand) return brand;
 
   if (lower.includes('react') || lower.includes('frontend')) return TECH_ICONS.react;
   if (lower.includes('next')) return TECH_ICONS.nextjs;

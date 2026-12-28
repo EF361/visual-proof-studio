@@ -14,6 +14,7 @@ VisualProof Studio enables users to automate the creation of short, visually eng
 
 - Automated browser walkthrough recordings using Playwright (`record-live.js`).
 - Animated flowchart generation for diverse configurations (`generate-flowcharts.js`).
+- Hand-drawn flowchart style that draws itself, in 1:1, 4:5 and 1.91:1 sizes (`src/handDrawnAnimator.js`).
 - GIF and MP4 media export support (`public/samples` and `src/videoExport.js`).
 - URL and DNS validation for safer automation workflows (`src/urlSafety.js`).
 - Replayable workflows for recording consistency (`api/plan.js`, `api/generate-walkthrough.js`).
@@ -39,6 +40,7 @@ flowchart TD
 - **Express** for API and server functionality
 - **Playwright** for browser automation
 - **gifenc** and **pngjs** for media encoding
+- **Simple Icons** for brand logos and the **Kalam** font for the hand-drawn style
 
 ## Getting Started
 

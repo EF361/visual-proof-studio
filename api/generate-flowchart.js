@@ -27,6 +27,19 @@ module.exports = (req, res) => {
       videoSize = 400962;
     }
 
+    if (body.style === 'handdrawn') {
+      return res.status(200).json({
+        success: true,
+        gifUrl: '/samples/flowchart_handdrawn.gif',
+        videoUrl: '/samples/flowchart_handdrawn.mp4',
+        gifFilename: 'flowchart_handdrawn.gif',
+        videoFilename: 'flowchart_handdrawn.mp4',
+        frameCount: 102, durationSec: 9, size: 625873, videoSize: 397508, resolution: '1080 × 1080', aspectRatio: '1:1',
+        colorMode,
+        demo: true
+      });
+    }
+
     return res.status(200).json({
       success: true,
       gifUrl,

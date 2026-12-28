@@ -14,9 +14,11 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@fontsource/kalam": "^6.0.0",
     "express": "^5.2.1",
     "gifenc": "^1.0.3",
     "playwright": "^1.63.0",
-    "pngjs": "^7.0.0"
+    "pngjs": "^7.0.0",
+    "simple-icons": "^16.42.0"
   }
 }

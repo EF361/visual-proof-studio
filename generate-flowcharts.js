@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const { generateFlowchartGif } = require('./src/flowchartAnimator');
+const { generateHandDrawnGif } = require('./src/handDrawnAnimator');
 
 // Regenerates the sample flowcharts used by the Vercel demo and the UI fallback.
 // The stages describe the built-in demo app (public/demo) as it really works.
@@ -31,7 +32,17 @@ async function main() {
   }
 }
 
-main().catch(err => {
+async function handDrawn() {
+  const res = await generateHandDrawnGif({
+    ...SAMPLE,
+    outputDir: path.join(__dirname, 'public', 'samples'),
+    filenamePrefix: 'flowchart_handdrawn',
+    mp4: true
+  });
+  console.log(`Done: ${res.gifFilename} ${res.frameCount} frames, ${res.durationSec}s, ${res.size} bytes`);
+}
+
+main().then(handDrawn).catch(err => {
   console.error('Flowchart generation error:', err);
   process.exit(1);
 });

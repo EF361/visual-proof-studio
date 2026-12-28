@@ -3,6 +3,8 @@ const path = require('path');
 const app = require('./src/server');
 const { planInstructions } = require('./src/planner');
 const { generateFlowchartGif } = require('./src/flowchartAnimator');
+const { generateHandDrawnGif } = require('./src/handDrawnAnimator');
+const { resolveTechIcon } = require('./src/techIcons');
 const { recordWalkthrough, validateConfig } = require('./src/walkthrough');
 const { isPrivateIp } = require('./src/urlSafety');
 
@@ -72,6 +74,18 @@ async function runTests() {
     });
     assertGif(flow.gifPath);
     console.log(`[PASS] Flowchart GIF: ${flow.frameCount} frames, ${Math.round(flow.size / 1024)} KB, ${flow.durationSec}s`);
+
+    const drawn = await generateHandDrawnGif({
+      title: 'Test Flow',
+      stages: ['n8n', 'Telegram', 'Output'],
+      size: 'portrait',
+      outputDir: OUTPUT_DIR,
+      filenamePrefix: 'test_drawn'
+    });
+    assertGif(drawn.gifPath);
+    assert(drawn.width === 1080 && drawn.height === 1350, `Portrait should be 1080x1350, got ${drawn.resolution}`);
+    assert(resolveTechIcon('n8n').name === 'n8n' && resolveTechIcon('Telegram bot').name === 'Telegram', 'Brand icons not matched');
+    console.log(`[PASS] Hand-drawn GIF: ${drawn.frameCount} frames, ${Math.round(drawn.size / 1024)} KB, ${drawn.durationSec}s`);
 
     // Walkthrough: records the demo, then fails loudly on a missing button
     const [walk] = await recordWalkthrough({
