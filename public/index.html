@@ -320,6 +320,21 @@
             </div>
 
             <div class="input-block">
+              <label class="field-label" for="flowchart-style">Style</label>
+              <select id="flowchart-style" class="text-input">
+                <option value="handdrawn" selected>Hand-drawn (draws itself)</option>
+                <option value="classic">Classic dark</option>
+              </select>
+            </div>
+            <div class="input-block">
+              <label class="field-label" for="flowchart-size">Size (hand-drawn only)</label>
+              <select id="flowchart-size" class="text-input">
+                <option value="square" selected>Square 1:1</option>
+                <option value="portrait">Portrait 4:5</option>
+                <option value="landscape">Landscape 1.91:1</option>
+              </select>
+            </div>
+            <div class="input-block">
               <label class="field-label">Flowchart Color Theme</label>
               <div class="color-mode-toggle-group">
                 <button type="button" id="color-mode-multi" class="pill-btn active">

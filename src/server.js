@@ -4,6 +4,7 @@ const fs = require('fs');
 const { planInstructions } = require('./planner');
 const { recordWalkthrough, formatFromRatio } = require('./walkthrough');
 const { generateFlowchartGif, MIN_STAGES, MAX_STAGES } = require('./flowchartAnimator');
+const { generateHandDrawnGif } = require('./handDrawnAnimator');
 const { assertSafeTargetUrl, privateNetworkGuard } = require('./urlSafety');
 
 const app = express();
@@ -106,14 +107,16 @@ app.post('/api/generate-walkthrough', async (req, res) => {
 // Generate Flowchart Architecture GIF & Video
 app.post('/api/generate-flowchart', async (req, res) => {
   try {
-    const { title, nodes, stages, footer, colorMode } = req.body;
+    const { title, nodes, stages, footer, colorMode, style, size } = req.body;
     const resolvedStages = (Array.isArray(stages) && stages.length > 0) ? stages : nodes;
     const count = Array.isArray(resolvedStages) ? resolvedStages.length : 0;
     if (count < MIN_STAGES || count > MAX_STAGES) {
       return res.status(400).json({ error: `Flowchart needs ${MIN_STAGES}-${MAX_STAGES} stages, got ${count}.` });
     }
     console.log(`[Server] Generating flowchart for "${title || 'How It Works'}" [${colorMode || 'multicolor'}]...`);
-    const result = await generateFlowchartGif({
+    const generate = style === 'handdrawn' ? generateHandDrawnGif : generateFlowchartGif;
+    const result = await generate({
+      size,
       title,
       stages: resolvedStages,
       footer,
